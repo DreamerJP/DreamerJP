@@ -102,8 +102,8 @@ Ranking mensal das partidas de jogos de mesa do grupo, com duelos e insígnias, 
 <sub>JavaScript · Firebase</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://dreamerjp.github.io/Dreamer/"><img align="right" src="https://img.shields.io/badge/Abrir_site-2ea44f?style=flat-square" alt="Abrir site"></a>
-<img src="icones/projetos/site-dreamer.png" width="18" valign="middle"> <a href="https://github.com/DreamerJP/Dreamer"><b>Site Dreamer</b></a><br>
+<a href="https://dreamerjp.github.io/"><img align="right" src="https://img.shields.io/badge/Abrir_site-2ea44f?style=flat-square" alt="Abrir site"></a>
+<img src="icones/projetos/site-dreamer.png" width="18" valign="middle"> <a href="https://github.com/DreamerJP/dreamerjp.github.io"><b>Site Dreamer</b></a><br>
 Minha coleção de filmes, jogos, músicas, animes e fotos.<br>
 <sub>HTML · CSS</sub>
 </td>
