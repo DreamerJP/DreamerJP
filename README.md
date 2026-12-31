@@ -1,14 +1,17 @@
 <p align="center">
-  <a href="https://dreamerjp.github.io/"><picture>
-    <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="topo/celular-claro.webp">
-    <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="topo/computador-claro.webp">
-    <source media="(prefers-color-scheme: light) and (max-width: 600px)" type="image/avif" srcset="topo/celular-claro.avif">
-    <source media="(prefers-color-scheme: light)" type="image/avif" srcset="topo/computador-claro.avif">
+  <a href="https://dreamerjp.github.io/#gh-dark-mode-only"><picture>
     <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="topo/celular-escuro.webp">
     <source media="(prefers-reduced-motion: reduce)" srcset="topo/computador-escuro.webp">
     <source media="(max-width: 600px)" type="image/avif" srcset="topo/celular-escuro.avif">
     <source type="image/avif" srcset="topo/computador-escuro.avif">
-    <img src="topo/computador-escuro.webp" width="100%" alt="DREAMer: o sol nasce na borda da Terra, com o Brasil à noite">
+    <img src="topo/computador-escuro.webp" width="100%" loading="lazy" alt="DREAMer: o sol nasce na borda da Terra, com o Brasil à noite">
+  </picture></a>
+  <a href="https://dreamerjp.github.io/#gh-light-mode-only"><picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="topo/celular-claro.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="topo/computador-claro.webp">
+    <source media="(max-width: 600px)" type="image/avif" srcset="topo/celular-claro.avif">
+    <source type="image/avif" srcset="topo/computador-claro.avif">
+    <img src="topo/computador-claro.webp" width="100%" loading="lazy" alt="DREAMer: o sol nasce na borda da Terra, com o Brasil à noite">
   </picture></a>
 </p>
 
