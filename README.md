@@ -1,111 +1,49 @@
-<div align="center">
+<p align="center">
+  <a href="https://dreamerjp.github.io/"><picture>
+    <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="topo/celular-claro.webp">
+    <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="topo/computador-claro.webp">
+    <source media="(prefers-color-scheme: light) and (max-width: 600px)" type="image/avif" srcset="topo/celular-claro.avif">
+    <source media="(prefers-color-scheme: light)" type="image/avif" srcset="topo/computador-claro.avif">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="topo/celular-escuro.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="topo/computador-escuro.webp">
+    <source media="(max-width: 600px)" type="image/avif" srcset="topo/celular-escuro.avif">
+    <source type="image/avif" srcset="topo/computador-escuro.avif">
+    <img src="topo/computador-escuro.webp" width="100%" alt="DREAMer: o sol nasce na borda da Terra, com o Brasil à noite">
+  </picture></a>
+</p>
 
-# DreamerJP
-
-Sistemas e ferramentas para provedores de internet, aplicativos para TV, Windows e web.
-
-![Python](https://img.shields.io/badge/Python-3670A0?style=flat-square&logo=python&logoColor=ffdd54)
-![Flask](https://img.shields.io/badge/Flask-000?style=flat-square&logo=flask&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=flat-square&logo=javascript&logoColor=F7DF1E)
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-239120?style=flat-square)
-![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-039BE5?style=flat-square&logo=firebase&logoColor=white)
-
-</div>
+<p align="center">Programas que faço para o trabalho, para casa e para os amigos.</p>
 
 ### Sistemas
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<img src="icones/projetos/helphub.webp" width="18" valign="middle"> <b>HelpHub</b> <kbd>Privado</kbd><br>
-Gestão para provedores de internet e assistências técnicas: chamados, incidentes de rede, agenda, app do técnico de campo, clientes e contratos, OLTs e MikroTik com bloqueio de inadimplente e financeiro ligado aos meios de pagamento. Cada empresa roda numa instância isolada.<br>
-<sub>Python · Flask · MySQL · Alpine.js · 1163 testes automatizados</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://novapartida.com.br/"><img align="right" src="https://img.shields.io/badge/Abrir_site-2ea44f?style=flat-square" alt="Abrir site"></a>
-<img src="icones/projetos/nova-partida.png" width="18" valign="middle"> <b>Nova Partida</b> <kbd>Privado</kbd><br>
-Loja online de jogos de tabuleiro: vitrine com filtros, busca que tolera erro de digitação, pagamento pelo Mercado Pago, frete pelo Melhor Envio e painel de pedidos, estoque e atendimento que funciona no celular.<br>
-<sub>Python · Django · PostgreSQL</sub>
-</td>
-</tr>
-</table>
+<img src="icones/projetos/helphub.webp" width="18" valign="middle" alt=""> **HelpHub** · gestão para provedores de internet e assistências técnicas <sub>privado</sub>
+
+<img src="icones/projetos/nova-partida.png" width="18" valign="middle" alt=""> [**Nova Partida**](https://novapartida.com.br/) · loja online de jogos de tabuleiro <sub>código privado</sub>
 
 ### Ferramentas para provedores
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://dreamerjp.github.io/SuporteApp-Web/"><img align="right" src="https://img.shields.io/badge/Abrir_site-2ea44f?style=flat-square" alt="Abrir site"></a>
-<img src="icones/projetos/suporteapp-web.png" width="18" valign="middle"> <a href="https://github.com/DreamerJP/SuporteApp-Web"><b>SuporteApp Web</b></a><br>
-Textos prontos e atalhos para o atendimento de suporte técnico, com abertura do equipamento do cliente pelo IP. Instala como aplicativo no Windows e no Android.<br>
-<sub>JavaScript · PWA</sub>
-</td>
-<td width="50%" valign="top">
-<img src="icones/projetos/suporteapp-extensao.png" width="18" valign="middle"> <b>SuporteApp Extensão</b> <kbd>Privado</kbd><br>
-O SuporteApp dentro do Chrome, com automações no OPA! Suite e no IXC: mensagens prontas, ordem de serviço aberta e agendada sem sair da conversa e aviso quando uma região inteira cai.<br>
-<sub>JavaScript · Extensão do Chrome</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://dreamerjp.github.io/olt-command-manager-web/"><img align="right" src="https://img.shields.io/badge/Abrir_site-2ea44f?style=flat-square" alt="Abrir site"></a>
-<img src="icones/projetos/olt-manager-web.png" width="18" valign="middle"> <a href="https://github.com/DreamerJP/olt-command-manager-web"><b>OLT Manager Web</b></a><br>
-Monta os comandos de OLTs Huawei, ZTE e Fiberhome a partir de um formulário, com conversão em lote e assistente de ativação de ONU.<br>
-<sub>JavaScript · PWA</sub>
-</td>
-<td width="50%" valign="top">
-<img src="icones/projetos/downdetector-monitor.png" width="18" valign="middle"> <a href="https://github.com/DreamerJP/DownDetectorAlert-Chrome"><b>Downdetector Monitor</b></a><br>
-Acompanha serviços no Downdetector e avisa quando as reclamações passam do limite definido para cada um.<br>
-<sub>JavaScript · Extensão do Chrome</sub>
-</td>
-</tr>
-</table>
+<img src="icones/projetos/suporteapp-web.png" width="18" valign="middle" alt=""> [**SuporteApp Web**](https://github.com/DreamerJP/SuporteApp-Web) · textos prontos e atalhos para o suporte técnico, [abrir](https://dreamerjp.github.io/SuporteApp-Web/)
+
+<img src="icones/projetos/suporteapp-extensao.png" width="18" valign="middle" alt=""> **SuporteApp Extensão** · automações no OPA! Suite e no IXC, dentro do Chrome <sub>privado</sub>
+
+<img src="icones/projetos/olt-manager-web.png" width="18" valign="middle" alt=""> [**OLT Manager Web**](https://github.com/DreamerJP/olt-command-manager-web) · comandos de OLTs Huawei, ZTE e Fiberhome por formulário, [abrir](https://dreamerjp.github.io/olt-command-manager-web/)
+
+<img src="icones/projetos/downdetector-monitor.png" width="18" valign="middle" alt=""> [**Downdetector Monitor**](https://github.com/DreamerJP/DownDetectorAlert-Chrome) · aviso no Chrome quando as reclamações de um serviço disparam
 
 ### Aplicativos
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<img src="icones/projetos/dreamertv.png" width="18" valign="middle"> <b>DreamerTV</b> <kbd>Privado</kbd><br>
-Player de canais ao vivo, filmes e séries a partir da lista M3U do provedor, com sinopses e trailers do TMDB, favoritos e continuar assistindo.<br>
-<sub>Android TV (Kotlin) · Samsung Tizen · Roku (BrightScript) · Navegador</sub>
-</td>
-<td width="50%" valign="top">
-<img src="icones/projetos/setuphub.png" width="18" valign="middle"> <a href="https://github.com/DreamerJP/SetupHub"><b>SetupHub</b></a><br>
-Ventoinhas, iluminação, processador, placa de vídeo, telas e energia do PC num app só, com perfis e instalador próprio.<br>
-<sub>C# · .NET 10 · Windows</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<img src="icones/projetos/downloader.png" width="18" valign="middle"> <a href="https://github.com/DreamerJP/Downloader"><b>Downloader</b></a><br>
-Acelerador de downloads com até 512 conexões por arquivo, vídeos HLS/M3U8 com escolha de resolução e extensão do Chrome que captura os links.<br>
-<sub>Python · PyQt6 · Windows</sub>
-</td>
-<td width="50%" valign="top"></td>
-</tr>
-</table>
+<img src="icones/projetos/dreamertv.png" width="18" valign="middle" alt=""> **DreamerTV** · canais, filmes e séries na Android TV, Samsung, Roku e navegador <sub>privado</sub>
+
+<img src="icones/projetos/setuphub.png" width="18" valign="middle" alt=""> [**SetupHub**](https://github.com/DreamerJP/SetupHub) · ventoinhas, luzes, processador, placa de vídeo e telas do PC num app só
+
+<img src="icones/projetos/downloader.png" width="18" valign="middle" alt=""> [**Downloader**](https://github.com/DreamerJP/Downloader) · downloads com até 512 conexões por arquivo e vídeos HLS
 
 ### Pessoais
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://dreamerjp.github.io/GinasioDeMesa/"><img align="right" src="https://img.shields.io/badge/Abrir_site-2ea44f?style=flat-square" alt="Abrir site"></a>
-<img src="icones/projetos/ginasio-de-mesa.png" width="18" valign="middle"> <a href="https://github.com/DreamerJP/GinasioDeMesa"><b>Ginásio de Mesa</b></a><br>
-Ranking mensal das partidas de jogos de mesa do grupo, com duelos e insígnias, em pixel art.<br>
-<sub>JavaScript · Firebase</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://dreamerjp.github.io/"><img align="right" src="https://img.shields.io/badge/Abrir_site-2ea44f?style=flat-square" alt="Abrir site"></a>
-<img src="icones/projetos/site-dreamer.png" width="18" valign="middle"> <a href="https://github.com/DreamerJP/dreamerjp.github.io"><b>Site Dreamer</b></a><br>
-Minha coleção de filmes, jogos, músicas, animes e fotos.<br>
-<sub>HTML · CSS</sub>
-</td>
-</tr>
-</table>
+<img src="icones/projetos/ginasio-de-mesa.png" width="18" valign="middle" alt=""> [**Ginásio de Mesa**](https://github.com/DreamerJP/GinasioDeMesa) · ranking das partidas de jogos de mesa do grupo, em pixel art, [abrir](https://dreamerjp.github.io/GinasioDeMesa/)
+
+<img src="icones/projetos/site-dreamer.png" width="18" valign="middle" alt=""> [**Site Dreamer**](https://github.com/DreamerJP/dreamerjp.github.io) · minha coleção de animes, filmes, jogos, músicas e fotos, [abrir](https://dreamerjp.github.io/)
+
+<br>
+
+<sub>Python, Flask, Django, JavaScript, Kotlin, C#, .NET, PostgreSQL, MySQL e Firebase.</sub>
