@@ -1,5 +1,3 @@
-<!-- Gerado por fonte/textos.py -->
-
 <p align="center"><a
   href="https://dreamerjp.github.io/#gh-dark-mode-only"><picture><source
     media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="topo/celular-escuro.webp"><source
