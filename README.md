@@ -17,8 +17,7 @@
     media="(max-width: 1279px)" srcset="textos/frase-cel-claro.svg"><img src="textos/frase-pc-claro.svg" align="top" alt="Programas que faço para o trabalho, para casa e para os amigos."></picture></a></p>
 
 <p><a
-  href="https://dreamerjp.github.io/"><picture><source
-    media="(prefers-color-scheme: light)" srcset="planetas/lua-claro.avif"><img src="planetas/lua-escuro.avif" width="369" align="right" alt=""></picture></a><a
+  href="https://dreamerjp.github.io/"><img src="planetas/lua.avif" width="369" align="right" alt=""></a><a
   href="#gh-dark-mode-only"><picture><source
     media="(max-width: 1279px)" srcset="textos/grupo-sistemas-cel-escuro.svg"><img src="textos/grupo-sistemas-pc-escuro.svg" align="top" alt="Sistemas"></picture></a><a
   href="#gh-light-mode-only"><picture><source
@@ -34,8 +33,7 @@
 <br clear="all">
 
 <p><a
-  href="https://dreamerjp.github.io/"><picture><source
-    media="(prefers-color-scheme: light)" srcset="planetas/marte-claro.avif"><img src="planetas/marte-escuro.avif" width="369" align="left" alt=""></picture></a><a
+  href="https://dreamerjp.github.io/"><img src="planetas/marte.avif" width="369" align="left" alt=""></a><a
   href="#gh-dark-mode-only"><picture><source
     media="(max-width: 1279px)" srcset="textos/grupo-provedores-cel-escuro.svg"><img src="textos/grupo-provedores-pc-escuro.svg" align="top" alt="Ferramentas para provedores"></picture></a><a
   href="#gh-light-mode-only"><picture><source
@@ -67,8 +65,7 @@
 <br clear="all">
 
 <p><a
-  href="https://dreamerjp.github.io/"><picture><source
-    media="(prefers-color-scheme: light)" srcset="planetas/jupiter-claro.avif"><img src="planetas/jupiter-escuro.avif" width="369" align="right" alt=""></picture></a><a
+  href="https://dreamerjp.github.io/"><img src="planetas/jupiter.avif" width="369" align="right" alt=""></a><a
   href="#gh-dark-mode-only"><picture><source
     media="(max-width: 1279px)" srcset="textos/grupo-aplicativos-cel-escuro.svg"><img src="textos/grupo-aplicativos-pc-escuro.svg" align="top" alt="Aplicativos"></picture></a><a
   href="#gh-light-mode-only"><picture><source
@@ -88,8 +85,7 @@
 <br clear="all">
 
 <p><a
-  href="https://dreamerjp.github.io/"><picture><source
-    media="(prefers-color-scheme: light)" srcset="planetas/saturno-claro.avif"><img src="planetas/saturno-escuro.avif" width="369" align="left" alt=""></picture></a><a
+  href="https://dreamerjp.github.io/"><img src="planetas/saturno.avif" width="369" align="left" alt=""></a><a
   href="#gh-dark-mode-only"><picture><source
     media="(max-width: 1279px)" srcset="textos/grupo-pessoais-cel-escuro.svg"><img src="textos/grupo-pessoais-pc-escuro.svg" align="top" alt="Pessoais"></picture></a><a
   href="#gh-light-mode-only"><picture><source

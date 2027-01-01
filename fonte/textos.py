@@ -96,7 +96,7 @@ def topo(t,m): return f'''<a href="{S}#gh-{m}-mode-only"><picture><source media=
 def pagina():
     ps=['<p align="center">'+''.join(topo(*x) for x in TEMAS)+'</p>',f'<p align="center">{peca("frase",FRASE)}</p>']
     for g,rot,pl,lado,_,itens in GRUPOS:
-        h=f'<p><a href="{S}"><picture><source media="(prefers-color-scheme: light)" srcset="planetas/{pl}-claro.avif"><img src="planetas/{pl}-escuro.avif" width="369" align="{lado}" alt=""></picture></a>'+peca('grupo-'+g,rot)
+        h=f'<p><a href="{S}"><img src="planetas/{pl}.avif" width="369" align="{lado}" alt=""></a>'+peca('grupo-'+g,rot)
         for a,i,f,j,fr,_,_,l,ab in itens: h+=peca(a,i+('' if j else ' ')+f+': '+fr,l)+(peca('abrir','abrir',ab) if ab else '')
         ps.append(h+'</p>\n<br clear="all">')
     ps.append(f'<p align="center">{peca("tecnologias",TEC)}</p>')

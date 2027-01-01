@@ -1,15 +1,14 @@
-# Recorta os planetas gravados por planetas.mjs e gera os AVIF dos dois temas.
+# Recorta os planetas gravados por planetas.mjs e gera um AVIF transparente de cada, que serve aos dois temas.
 import subprocess
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image,ImageChops,ImageDraw,ImageFilter
 RAIZ=Path(__file__).resolve().parent.parent; Q=RAIZ/'.cache/quadros'; M=RAIZ/'.cache/recortes'; SAIDA=RAIZ/'planetas'
-ESC=(13,17,23)
-# caixa: recorte da gravação. t: tamanho final. r: raio do astro. e, c: faixa de luz em que ele some no fundo escuro e no claro.
-C={'lua':dict(caixa=(0,283,852,1168),t=(684,710),r=(381,381),e=(12,40),c=(26,84),s=12,crf=39),
-'marte':dict(caixa=(350,278,1010,1075),t=(684,826),r=(381,381),e=(24,54),c=(30,92),s=15,crf=30),
-'jupiter':dict(caixa=(187,274,927,1076),t=(684,741),r=(381,359),e=(12,40),c=(58,112),s=60,crf=32),
-'saturno':dict(caixa=(270,144,1110,822),t=(684,552),r=None,e=(10,30),crf=32)}
+# caixa: recorte da gravação. t: tamanho final. r: raio do astro. c: faixa de luz em que ele some no fundo.
+C={'lua':dict(caixa=(0,283,852,1168),t=(684,710),r=(381,381),c=(26,84),s=12,crf=39),
+'marte':dict(caixa=(350,278,1010,1075),t=(684,826),r=(381,381),c=(30,92),s=15,crf=30),
+'jupiter':dict(caixa=(187,274,927,1076),t=(684,741),r=(381,359),c=(58,112),s=60,crf=32),
+'saturno':dict(caixa=(270,144,1110,822),t=(684,552),r=None,crf=32)}
 def curva(m,lo,hi): return m.point(lambda v:round(255*(lambda t:t*t*(3-2*t))(min(1,max(0,(v-lo)/(hi-lo))))))
 def corta(n,a): return Image.open(a).convert('RGB').crop(C[n]['caixa']).resize(C[n]['t'],Image.LANCZOS)
 def disco(n,menos,borra):
@@ -23,25 +22,23 @@ def mascaras(n):
     for x in v: mx=ImageChops.lighter(mx,x)
     while len(v)>1: v=[Image.blend(v[i],v[i+1],.5) for i in range(0,len(v),2)]
     # Suaviza a luz só por dentro do astro, para a borda não escurecer.
-    luz=v[0].filter(ImageFilter.GaussianBlur(9)) if c['r'] else v[0].filter(ImageFilter.GaussianBlur(1.5))
-    if c['r']: e=ImageChops.multiply(disco(n,-6,4),curva(luz,*c['e'])); w=ImageChops.multiply(disco(n,2.5,.9),curva(parelha(v[0],disco(n,1,1),c['s']),*c['c']))
+    if c['r']: w=ImageChops.multiply(disco(n,2.5,.9),curva(parelha(v[0],disco(n,1,1),c['s']),*c['c']))
     else:
         g=Image.new('L',c['t'],255); d=ImageDraw.Draw(g)
         for x in range(90): t=x/90; d.line((x,0,x,c['t'][1]),fill=round(255*t*t*(3-2*t)))
         # Pedaço de anel que a sombra do planeta deixa solto.
         d.rectangle((30,270,112,335),fill=0)
-        e=ImageChops.multiply(curva(mx.filter(ImageFilter.GaussianBlur(1)),*c['e']),g); w=ImageChops.multiply(ImageChops.darker(curva(mx.filter(ImageFilter.GaussianBlur(1.1)),12,56),curva(v[0].filter(ImageFilter.GaussianBlur(3)),10,58)),g)
-    e.save(M/f'{n}-e.png'); w.save(M/f'{n}-c.png')
+        w=ImageChops.multiply(ImageChops.darker(curva(mx.filter(ImageFilter.GaussianBlur(1.1)),12,56),curva(v[0].filter(ImageFilter.GaussianBlur(3)),10,58)),g)
+    w.save(M/f'{n}.png')
 def um(a):
-    n,i,f=a; im=corta(n,f); T=C[n]['t']
-    ImageChops.screen(Image.composite(im,Image.new('RGB',T),Image.open(M/f'{n}-e.png')),Image.new('RGB',T,ESC)).save(M/f'{n}-escuro/{i:04d}.png',compress_level=1)
-    Image.composite(im.point(lambda v:min(255,round(v*1.15))),Image.new('RGB',T,(255,255,255)),Image.open(M/f'{n}-c.png')).save(M/f'{n}-claro/{i:04d}.png',compress_level=1)
-def codifica(a):
-    n,t=a; r=subprocess.run(['ffmpeg','-v','error','-y','-framerate','12','-i',str(M/f'{n}-{t}/%04d.png'),'-vf','format=gbrp10le,setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=gbr:range=full','-c:v','libaom-av1','-crf',str(C[n]['crf']),'-b:v','0','-cpu-used','6','-row-mt','1','-tiles','2x1','-loop','0',str(SAIDA/f'{n}-{t}.avif')],capture_output=True,text=True)
-    if r.returncode: raise RuntimeError(f'{n}-{t}.avif não gerado: {r.stderr[-400:]}')
+    n,i,f=a; im=corta(n,f).point(lambda v:min(255,round(v*1.08))); im.putalpha(Image.open(M/f'{n}.png')); im.save(M/n/f'{i:04d}.png',compress_level=1)
+def codifica(n):
+    cor='setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=gbr:range=full'
+    r=subprocess.run(['ffmpeg','-v','error','-y','-framerate','12','-i',str(M/n/'%04d.png'),'-filter_complex',f'[0:v]split[x][y];[x]format=gbrp10le,{cor}[c];[y]alphaextract,format=gray10le[a]','-map','[c]','-map','[a]','-c:v','libaom-av1','-crf',str(C[n]['crf']),'-crf:v:1','12','-b:v','0','-cpu-used','6','-row-mt','1','-tiles','2x1','-loop','0',str(SAIDA/f'{n}.avif')],capture_output=True,text=True)
+    if r.returncode: raise RuntimeError(f'{n}.avif não gerado: {r.stderr[-400:]}')
 if __name__=='__main__':
-    SAIDA.mkdir(exist_ok=True); pares=[(n,t) for n in C for t in('escuro','claro')]
-    for n,t in pares: (M/f'{n}-{t}').mkdir(parents=True,exist_ok=True)
+    SAIDA.mkdir(exist_ok=True)
+    for n in C: (M/n).mkdir(parents=True,exist_ok=True)
     with ProcessPoolExecutor(10) as p:
         list(p.map(mascaras,C)); list(p.map(um,[(n,i,f) for n in C for i,f in enumerate(sorted((Q/n).glob('*.png')))],chunksize=6))
-    with ProcessPoolExecutor(4) as p: list(p.map(codifica,pares))
+    with ProcessPoolExecutor(4) as p: list(p.map(codifica,C))
