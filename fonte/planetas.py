@@ -3,12 +3,12 @@ import subprocess
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image,ImageChops,ImageDraw,ImageFilter
-RAIZ=Path(__file__).resolve().parent.parent; Q=RAIZ/'.cache/quadros'; M=RAIZ/'.cache/recortes'; SAIDA=RAIZ/'planetas'
+RAIZ=Path(__file__).resolve().parent.parent; Q=RAIZ/'.cache/quadros'; M=RAIZ/'.cache/recortes'; SAIDA=RAIZ/'planetas'; PELES=RAIZ/'fonte/peles'
 # caixa: recorte da gravação. t: tamanho final. r: raio do astro. c: faixa de luz em que ele some no fundo.
 C={'lua':dict(caixa=(0,283,852,1168),t=(684,710),r=(381,381),c=(26,84),s=12,crf=39),
-'marte':dict(caixa=(350,278,1010,1075),t=(684,826),r=(381,381),c=(30,92),s=15,crf=30),
-'jupiter':dict(caixa=(187,274,927,1076),t=(684,741),r=(381,359),c=(58,112),s=60,crf=32),
-'saturno':dict(caixa=(270,144,1110,822),t=(684,552),r=None,crf=32)}
+'marte':dict(caixa=(350,176,1010,1177),t=(684,1037),r=(381,381),c=(30,92),s=15,crf=30),
+'jupiter':dict(caixa=(187,234,927,1116),t=(684,815),r=(381,359),c=(58,112),s=60,crf=32),
+'saturno':dict(caixa=(270,110,1110,856),t=(684,607),r=None,crf=32)}
 def curva(m,lo,hi): return m.point(lambda v:round(255*(lambda t:t*t*(3-2*t))(min(1,max(0,(v-lo)/(hi-lo))))))
 def corta(n,a): return Image.open(a).convert('RGB').crop(C[n]['caixa']).resize(C[n]['t'],Image.LANCZOS)
 def disco(n,menos,borra):
@@ -27,7 +27,7 @@ def mascaras(n):
         g=Image.new('L',c['t'],255); d=ImageDraw.Draw(g)
         for x in range(90): t=x/90; d.line((x,0,x,c['t'][1]),fill=round(255*t*t*(3-2*t)))
         # Pedaço de anel que a sombra do planeta deixa solto.
-        d.rectangle((30,270,112,335),fill=0)
+        d.rectangle((30,298,112,363),fill=0)
         w=ImageChops.multiply(ImageChops.darker(curva(mx.filter(ImageFilter.GaussianBlur(1.1)),12,56),curva(v[0].filter(ImageFilter.GaussianBlur(3)),10,58)),g)
     w.save(M/f'{n}.png')
 def um(a):
@@ -41,4 +41,8 @@ if __name__=='__main__':
     for n in C: (M/n).mkdir(parents=True,exist_ok=True)
     with ProcessPoolExecutor(10) as p:
         list(p.map(mascaras,C)); list(p.map(um,[(n,i,f) for n in C for i,f in enumerate(sorted((Q/n).glob('*.png')))],chunksize=6))
+    PELES.mkdir(exist_ok=True)
+    # Trecho da superfície que textos.py usa nos botões: esquerda, topo e largura.
+    for n,(x,y,w) in {'lua':(215,400,190),'marte':(400,560,210),'jupiter':(90,288,260),'saturno':(270,205,130)}.items():
+        Image.open(M/n/'0000.png').convert('RGB').crop((x,y,x+w,y+round(w*.36))).save(PELES/f'{n}.webp',quality=92)
     with ProcessPoolExecutor(4) as p: list(p.map(codifica,C))
